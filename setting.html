@@ -1,0 +1,106 @@
+<html>
+  <head>
+    <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="" />
+    <link
+      rel="stylesheet"
+      as="style"
+      onload="this.rel='stylesheet'"
+      href="https://fonts.googleapis.com/css2?display=swap&amp;family=Manrope%3Awght%40400%3B500%3B700%3B800&amp;family=Noto+Sans%3Awght%40400%3B500%3B700%3B900"
+    />
+
+    <title>Stitch Design</title>
+    <link rel="icon" type="image/x-icon" href="data:image/x-icon;base64," />
+
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  </head>
+  <body>
+    <div class="relative flex h-auto min-h-screen w-full flex-col bg-slate-50 group/design-root overflow-x-hidden" style='font-family: Manrope, "Noto Sans", sans-serif;'>
+      <div class="layout-container flex h-full grow flex-col">
+        <header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-b-[#e7eef3] px-10 py-3">
+          <div class="flex flex-1 justify-end gap-8">
+            <div class="flex items-center gap-9">
+              <a class="text-[#0d161b] text-sm font-medium leading-normal" href="#">الرئيسية</a>
+              <a class="text-[#0d161b] text-sm font-medium leading-normal" href="#">الفواتير</a>
+              <a class="text-[#0d161b] text-sm font-medium leading-normal" href="#">التقارير</a>
+            </div>
+            <div
+              class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10"
+              style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuD_MsBX_YD__tyDgdOyfq79qNyj2s3ZTlUHqA2SSGnkztOohNZIHHZL9eySI-MBwJIwlp8bnHBy1AZK2W9pYgjpALUcWDGFv7BRmmwUUklpQYa3R8Xn7NSo6r-1Y7k3B6h9EIlC1nkbcQe-SfmHQldAAm9RLG-O1Je6Oxinv_aEwOxoLUaLKRaz4XWP_nTFJL8Qrbj3fusi50wAqx73eXBbHFHqe9S2B4fL_tSqZs_fd2Uzf0aIatAE14IQmzIUH7i-E3ab-CniuX0");'
+            ></div>
+          </div>
+        </header>
+        <div class="px-40 flex flex-1 justify-center py-5">
+          <div class="layout-content-container flex flex-col w-[512px] max-w-[512px] py-5 max-w-[960px] flex-1">
+            <div class="flex flex-wrap justify-between gap-3 p-4"><p class="text-[#0d161b] tracking-light text-[32px] font-bold leading-tight min-w-72">الإعدادات</p></div>
+            <h3 class="text-[#0d161b] text-lg font-bold leading-tight tracking-[-0.015em] px-4 pb-2 pt-4">إعدادات الحساب</h3>
+            <div class="flex items-center gap-4 bg-slate-50 px-4 min-h-[72px] py-2 justify-between">
+              <div class="flex flex-col justify-center">
+                <p class="text-[#0d161b] text-base font-medium leading-normal line-clamp-1">تحديث معلومات الحساب</p>
+                <p class="text-[#4c799a] text-sm font-normal leading-normal line-clamp-2">تعديل الاسم المعروض والبريد الإلكتروني</p>
+              </div>
+              <div class="shrink-0">
+                <div class="text-[#0d161b] flex size-7 items-center justify-center" data-icon="CaretLeft" data-size="24px" data-weight="regular">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" fill="currentColor" viewBox="0 0 256 256">
+                    <path d="M165.66,202.34a8,8,0,0,1-11.32,11.32l-80-80a8,8,0,0,1,0-11.32l80-80a8,8,0,0,1,11.32,11.32L91.31,128Z"></path>
+                  </svg>
+                </div>
+              </div>
+            </div>
+            <h3 class="text-[#0d161b] text-lg font-bold leading-tight tracking-[-0.015em] px-4 pb-2 pt-4">تفضيلات الإشعارات</h3>
+            <div class="flex items-center gap-4 bg-slate-50 px-4 min-h-[72px] py-2 justify-between">
+              <div class="flex flex-col justify-center">
+                <p class="text-[#0d161b] text-base font-medium leading-normal line-clamp-1">الرسائل النصية</p>
+                <p class="text-[#4c799a] text-sm font-normal leading-normal line-clamp-2">تلقي إشعارات عبر الرسائل النصية</p>
+              </div>
+              <div class="shrink-0">
+                <label
+                  class="relative flex h-[31px] w-[51px] cursor-pointer items-center rounded-full border-none bg-[#e7eef3] p-0.5 has-[:checked]:justify-end has-[:checked]:bg-[#2b9dee]"
+                >
+                  <div class="h-full w-[27px] rounded-full bg-white" style="box-shadow: rgba(0, 0, 0, 0.15) 0px 3px 8px, rgba(0, 0, 0, 0.06) 0px 3px 1px;"></div>
+                  <input type="checkbox" class="invisible absolute" />
+                </label>
+              </div>
+            </div>
+            <div class="flex items-center gap-4 bg-slate-50 px-4 min-h-[72px] py-2 justify-between">
+              <div class="flex flex-col justify-center">
+                <p class="text-[#0d161b] text-base font-medium leading-normal line-clamp-1">البريد الإلكتروني</p>
+                <p class="text-[#4c799a] text-sm font-normal leading-normal line-clamp-2">تلقي إشعارات عبر البريد الإلكتروني</p>
+              </div>
+              <div class="shrink-0">
+                <label
+                  class="relative flex h-[31px] w-[51px] cursor-pointer items-center rounded-full border-none bg-[#e7eef3] p-0.5 has-[:checked]:justify-end has-[:checked]:bg-[#2b9dee]"
+                >
+                  <div class="h-full w-[27px] rounded-full bg-white" style="box-shadow: rgba(0, 0, 0, 0.15) 0px 3px 8px, rgba(0, 0, 0, 0.06) 0px 3px 1px;"></div>
+                  <input type="checkbox" class="invisible absolute" />
+                </label>
+              </div>
+            </div>
+            <h3 class="text-[#0d161b] text-lg font-bold leading-tight tracking-[-0.015em] px-4 pb-2 pt-4">إعدادات العملة والوحدة</h3>
+            <div class="flex items-center gap-4 bg-slate-50 px-4 min-h-[72px] py-2 justify-between">
+              <div class="flex flex-col justify-center">
+                <p class="text-[#0d161b] text-base font-medium leading-normal line-clamp-1">العملة</p>
+                <p class="text-[#4c799a] text-sm font-normal leading-normal line-clamp-2">العملة المستخدمة هي الجنيه المصرية</p>
+              </div>
+              <div class="shrink-0"><p class="text-[#0d161b] text-base font-normal leading-normal">الجنيه المصرية</p></div>
+            </div>
+            <h3 class="text-[#0d161b] text-lg font-bold leading-tight tracking-[-0.015em] px-4 pb-2 pt-4">اختيار المظهر</h3>
+            <div class="flex flex-wrap gap-3 p-4">
+              <label
+                class="text-sm font-medium leading-normal flex items-center justify-center rounded-lg border border-[#cfdde7] px-4 h-11 text-[#0d161b] has-[:checked]:border-[3px] has-[:checked]:px-3.5 has-[:checked]:border-[#2b9dee] relative cursor-pointer"
+              >
+                مضيء
+                <input type="radio" class="invisible absolute" name="61f995ff-ac89-4897-97c2-0f467257ba99" />
+              </label>
+              <label
+                class="text-sm font-medium leading-normal flex items-center justify-center rounded-lg border border-[#cfdde7] px-4 h-11 text-[#0d161b] has-[:checked]:border-[3px] has-[:checked]:px-3.5 has-[:checked]:border-[#2b9dee] relative cursor-pointer"
+              >
+                داكن
+                <input type="radio" class="invisible absolute" name="61f995ff-ac89-4897-97c2-0f467257ba99" />
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

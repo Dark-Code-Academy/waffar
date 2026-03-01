@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>وفر - إدخال قراءة عداد</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#30a1db",
+                        "background-light": "#f8fafc",
+                        "background-dark": "#0f172a",
+                    },
+                    fontFamily: {
+                        display: ["Cairo", "sans-serif"],
+                        sans: ["Cairo", "sans-serif"],
+                    },
+                    borderRadius: {
+                        DEFAULT: "12px",
+                    },
+                },
+            },
+        };
+    </script>
+<style>
+        body {
+            font-family: 'Cairo', sans-serif;
+        }
+        .meter-digit-input::-webkit-outer-spin-button,
+        .meter-digit-input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-800 dark:text-slate-100 transition-colors duration-200">
+<nav class="sticky top-0 z-50 w-full bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex justify-between h-16 items-center">
+<div class="flex items-center gap-4">
+<img alt="Waffer Logo" class=" rounded-lg" width="100px" src="https://i.ibb.co/4RHGhfdy/Photoroom.png">
+</div>
+<div class="hidden md:flex items-center gap-8">
+<a class="text-slate-600 dark:text-slate-300 hover:text-primary transition-colors" href="#">الرئيسية</a>
+<a class="text-primary font-semibold" href="#">إدخال قراءة</a>
+<a class="text-slate-600 dark:text-slate-300 hover:text-primary transition-colors" href="#">الفواتير</a>
+<a class="text-slate-600 dark:text-slate-300 hover:text-primary transition-colors" href="#">التقارير</a>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300" onclick="document.documentElement.classList.toggle('dark')">
+<span class="material-icons-round text-sm">dark_mode</span>
+</button>
+<div class="flex items-center gap-2 border-r pr-4 border-slate-200 dark:border-slate-700">
+<div class="text-left hidden sm:block">
+<p class="text-xs text-slate-500">مرحباً،</p>
+<p class="text-sm font-bold">أحمد محمد</p>
+</div>
+<div class="h-10 w-10 rounded-full bg-slate-200 dark:bg-slate-700 flex items-center justify-center">
+<span class="material-icons-round">person</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</nav>
+<main class="max-w-4xl mx-auto px-4 py-8 sm:px-6 lg:py-12">
+<div class="mb-10 text-center">
+<h1 class="text-3xl font-extrabold mb-2">إدخال قراءة عداد جديد</h1>
+<p class="text-slate-500 dark:text-slate-400">سجل استهلاكك بانتظام لتتبع مصاريفك الشهرية بدقة</p>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<div class="lg:col-span-2 space-y-6">
+<div class="bg-white dark:bg-slate-900 p-6 sm:p-8 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800">
+<form class="space-y-6">
+<div>
+<label class="block text-sm font-semibold mb-3">نوع العداد</label>
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+<label class="relative cursor-pointer group">
+<input checked="" class="peer sr-only" name="utility" type="radio" value="electricity"/>
+<div class="flex flex-col items-center gap-2 p-4 rounded-xl border-2 border-slate-100 dark:border-slate-800 peer-checked:border-primary peer-checked:bg-primary/5 transition-all">
+<span class="material-icons-round text-primary">bolt</span>
+<span class="text-sm font-medium">كهرباء</span>
+</div>
+</label>
+<label class="relative cursor-pointer group">
+<input class="peer sr-only" name="utility" type="radio" value="water"/>
+<div class="flex flex-col items-center gap-2 p-4 rounded-xl border-2 border-slate-100 dark:border-slate-800 peer-checked:border-primary peer-checked:bg-primary/5 transition-all">
+<span class="material-icons-round text-blue-500">water_drop</span>
+<span class="text-sm font-medium">مياه</span>
+</div>
+</label>
+<label class="relative cursor-pointer group">
+<input class="peer sr-only" name="utility" type="radio" value="gas"/>
+<div class="flex flex-col items-center gap-2 p-4 rounded-xl border-2 border-slate-100 dark:border-slate-800 peer-checked:border-primary peer-checked:bg-primary/5 transition-all">
+<span class="material-icons-round text-orange-500">local_fire_department</span>
+<span class="text-sm font-medium">غاز</span>
+</div>
+</label>
+<label class="relative cursor-pointer group">
+<input class="peer sr-only" name="utility" type="radio" value="internet"/>
+<div class="flex flex-col items-center gap-2 p-4 rounded-xl border-2 border-slate-100 dark:border-slate-800 peer-checked:border-primary peer-checked:bg-primary/5 transition-all">
+<span class="material-icons-round text-indigo-500">wifi</span>
+<span class="text-sm font-medium">إنترنت</span>
+</div>
+</label>
+</div>
+</div>
+<div>
+<label class="block text-sm font-semibold mb-2" for="meter-id">اختر العداد</label>
+<select class="w-full bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 rounded-lg focus:ring-primary focus:border-primary" id="meter-id">
+<option>عداد الشقة (رئيسي)</option>
+<option>عداد التكييف</option>
+<option>إضافة عداد جديد +</option>
+</select>
+</div>
+<div>
+<label class="block text-sm font-semibold mb-2">القراءة الحالية الظاهرة على العداد</label>
+<div class="flex gap-2 items-center">
+<div class="relative flex-1">
+<input class="meter-digit-input w-full bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 rounded-lg text-2xl font-mono tracking-widest text-center py-4 focus:ring-primary focus:border-primary placeholder:text-slate-300" placeholder="00000" type="number"/>
+<div class="absolute inset-y-0 right-4 flex items-center pointer-events-none text-slate-400">
+<span class="text-sm font-sans">kWh</span>
+</div>
+</div>
+</div>
+<p class="mt-2 text-xs text-slate-500">أدخل الأرقام الموجودة في المربع الأسود فقط من اليسار إلى اليمين.</p>
+</div>
+<div>
+<label class="block text-sm font-semibold mb-2" for="reading-date">تاريخ القراءة</label>
+<div class="relative">
+<input class="w-full bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 rounded-lg focus:ring-primary focus:border-primary" id="reading-date" type="date" value="2023-10-25"/>
+</div>
+</div>
+<div>
+<label class="block text-sm font-semibold mb-2">صورة العداد (اختياري)</label>
+<div class="border-2 border-dashed border-slate-200 dark:border-slate-700 rounded-xl p-6 text-center hover:border-primary hover:bg-primary/5 transition-all cursor-pointer">
+<span class="material-icons-round text-slate-400 text-3xl mb-2">add_a_photo</span>
+<p class="text-sm text-slate-500">اضغط هنا لرفع صورة العداد للتوثيق</p>
+</div>
+</div>
+<button class="w-full bg-primary hover:bg-primary/90 text-white font-bold py-4 px-6 rounded-xl shadow-lg shadow-primary/20 transition-all flex items-center justify-center gap-2" type="submit">
+<span class="material-icons-round">save</span>
+                            حفظ القراءة
+                        </button>
+</form>
+</div>
+</div>
+<div class="space-y-6">
+<div class="bg-slate-100 dark:bg-slate-800/50 p-6 rounded-2xl border border-slate-200 dark:border-slate-700">
+<div class="flex items-center gap-2 mb-4 text-primary">
+<span class="material-icons-round">history</span>
+<h3 class="font-bold">آخر قراءة مسجلة</h3>
+</div>
+<div class="space-y-3">
+<div class="flex justify-between items-center">
+<span class="text-sm text-slate-500">التاريخ:</span>
+<span class="text-sm font-medium">01 أكتوبر 2023</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-sm text-slate-500">القراءة:</span>
+<span class="text-lg font-mono font-bold">12,450 <span class="text-xs font-sans">kWh</span></span>
+</div>
+<div class="pt-3 mt-3 border-t border-slate-200 dark:border-slate-700">
+<div class="flex justify-between items-center">
+<span class="text-sm text-slate-500">الاستهلاك المتوقع:</span>
+<span class="text-sm font-bold text-green-500">منخفض - مستقر</span>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-gradient-to-br from-primary to-blue-600 p-6 rounded-2xl text-white shadow-lg">
+<div class="flex items-start gap-3">
+<span class="material-icons-round bg-white/20 p-2 rounded-lg">lightbulb</span>
+<div>
+<h3 class="font-bold mb-1">نصيحة "وفر"</h3>
+<p class="text-xs leading-relaxed opacity-90">
+                                تسجيل القراءة في نفس الموعد كل شهر يساعد في تحليل استهلاكك بدقة أكبر وتجنب الدخول في شرائح استهلاك أعلى.
+                            </p>
+</div>
+</div>
+</div>
+<div class="flex flex-col items-center justify-center p-6 text-center">
+<img alt="وفر Logo" class="h-24 w-auto mb-4 opacity-80 hover:opacity-100 transition-opacity" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBCI69ffRapqlEhWX-sTubZbnVBF_nQJktxjmT0xyC6hXz2k29JRa4DE9W5EjJhpx7MXmtUj4PBvIPYpQsmK_LJ3QAoC_bBSCsG4PRqCkLHSMJsp-747NYyDgDmV1TqtSr5wrYTsQm_RxWlkNNRuVSJ0etvp8e8DrBot0VV9CoSyyw-xGc95ntZcvUG4UtogMv_tbivKP5LZ4SvKrG7ZA6y-Jn8GdiD-VkttL2a5iZ2isOSFff3GEcqSU1yv_dRciSxwlme6XpvJRk"/>
+<p class="text-xs text-slate-400">وفر - شريكك في ترشيد الاستهلاك</p>
+</div>
+</div>
+</div>
+</main>
+<footer class="mt-12 py-8 border-t border-slate-200 dark:border-slate-800">
+<div class="max-w-7xl mx-auto px-4 text-center">
+<div class="flex justify-center gap-4 mt-4">
+<a class="text-slate-400 hover:text-primary" href="#"><span class="material-icons-round text-xl">help</span></a>
+<a class="text-slate-400 hover:text-primary" href="#"><span class="material-icons-round text-xl">settings</span></a>
+<a class="text-slate-400 hover:text-primary" href="#"><span class="material-icons-round text-xl">info</span></a>
+</div>
+</div>
+</footer>
+<script>
+        // Simple script to handle utility toggle visual state
+        document.querySelectorAll('input[name="utility"]').forEach(radio => {
+            radio.addEventListener('change', (e) => {
+                // You could update unit labels here (kWh for electricity, m3 for water/gas, etc.)
+                const unitSpan = document.querySelector('.absolute.inset-y-0.right-4 span');
+                switch(e.target.value) {
+                    case 'electricity': unitSpan.textContent = 'kWh'; break;
+                    case 'water': 
+                    case 'gas': unitSpan.textContent = 'm³'; break;
+                    case 'internet': unitSpan.textContent = 'GB'; break;
+                }
+            });
+        });
+    </script>
+
+</body></html>

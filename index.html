@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>وفر | Waffer - تتبع استهلاكك بذكاء</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+<script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: "#3198D6", // Blue from the logo
+              "background-light": "#F8FAFC",
+              "background-dark": "#0F172A",
+              secondary: "#60A5FA",
+            },
+            fontFamily: {
+              display: ["Cairo", "sans-serif"],
+              body: ["Cairo", "sans-serif"],
+            },
+            borderRadius: {
+              DEFAULT: "12px",
+            },
+          },
+        },
+      };
+    </script>
+<style>
+      body {
+        font-family: 'Cairo', sans-serif;
+      }
+      .gradient-bg {
+        background: linear-gradient(135deg, rgba(49, 152, 214, 0.1) 0%, rgba(96, 165, 250, 0.05) 100%);
+      }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-800 dark:text-slate-200 transition-colors duration-300">
+<header class="fixed top-0 w-full z-50 bg-white/80 dark:bg-background-dark/80 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+  <div class="container mx-auto px-6 py-4 flex items-center justify-between">
+    <!-- الشعار -->
+    <div class="flex items-center gap-3">
+      <img alt="Waffer Logo" width="100px" src="imgs/logo.png">
+    </div>
+
+    <!-- قائمة التنقل الكبيرة -->
+    <nav id="desktop-nav" class="hidden md:flex items-center gap-8">
+      <a class="font-semibold hover:text-primary transition-colors" href="#">الرئيسية</a>
+      <a class="font-medium text-slate-500 dark:text-slate-400 hover:text-primary transition-colors" href="#features">المميزات</a>
+      <a class="font-medium text-slate-500 dark:text-slate-400 hover:text-primary transition-colors" href="#how-it-works">كيف يعمل</a>
+      <a class="font-medium text-slate-500 dark:text-slate-400 hover:text-primary transition-colors" href="#contact">التواصل</a>
+    </nav>
+
+    <!-- الأزرار -->
+    <div class="flex items-center gap-4">
+      <!-- زر تبديل الوضع الداكن -->
+      <button class="p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" onclick="document.documentElement.classList.toggle('dark')">
+        <span class="material-icons text-slate-600 dark:text-slate-300">dark_mode</span>
+      </button>
+
+      <!-- أزرار تسجيل الدخول / إنشاء حساب -->
+      <div class="hidden sm:flex items-center gap-3">
+        <a class="px-5 py-2 font-semibold text-primary hover:bg-primary/5 rounded-lg transition-colors" href="login.html">تسجيل الدخول</a>
+        <a class="px-6 py-2 bg-primary text-white font-semibold rounded-lg shadow-lg shadow-primary/20 hover:bg-primary/90 transition-all hover:scale-105 active:scale-95" href="sgin-up.html">إنشاء حساب</a>
+      </div>
+
+      <!-- زر الهامبرغر للموبايل -->
+      <button id="mobile-menu-btn" class="md:hidden p-2">
+        <span class="material-icons">menu</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- قائمة التنقل على الموبايل (تحت بعض) -->
+  <nav id="mobile-nav" class="md:hidden absolute top-full left-0 w-full bg-white dark:bg-background-dark overflow-hidden max-h-0 transition-all duration-300 ease-in-out shadow-lg border-b border-slate-200 dark:border-slate-800">
+    <div class="flex flex-col gap-2 px-6 py-4">
+      <a class="font-semibold hover:text-primary transition-colors py-2" href="#">الرئيسية</a>
+      <a class="font-medium text-slate-500 dark:text-slate-400 hover:text-primary transition-colors py-2" href="#features">المميزات</a>
+      <a class="font-medium text-slate-500 dark:text-slate-400 hover:text-primary transition-colors py-2" href="#how-it-works">كيف يعمل</a>
+      <a class="font-medium text-slate-500 dark:text-slate-400 hover:text-primary transition-colors py-2" href="#contact">التواصل</a>
+      <a class="px-5 py-2 font-semibold text-primary hover:bg-primary/5 rounded-lg transition-colors mt-2" href="login.html">تسجيل الدخول</a>
+      <a class="px-6 py-2 bg-primary text-white font-semibold rounded-lg shadow-lg shadow-primary/20 hover:bg-primary/90 transition-all hover:scale-105 active:scale-95 mt-2" href="sgin-up.html">إنشاء حساب</a>
+    </div>
+  </nav>
+</header>
+
+<script>
+  const mobileBtn = document.getElementById('mobile-menu-btn');
+  const mobileNav = document.getElementById('mobile-nav');
+
+  mobileBtn.addEventListener('click', () => {
+    if (mobileNav.style.maxHeight && mobileNav.style.maxHeight !== "0px") {
+      mobileNav.style.maxHeight = "0px";
+    } else {
+      mobileNav.style.maxHeight = mobileNav.scrollHeight + "px";
+    }
+  });
+</script>
+<section class="relative pt-32 pb-20 overflow-hidden">
+<div class="container mx-auto px-6 relative z-10">
+<div class="flex flex-col lg:flex-row items-center gap-12">
+<div class="lg:w-1/2 text-center lg:text-right">
+<h1 class="text-4xl lg:text-6xl font-extrabold leading-tight mb-6">
+                        وفر أكثر، <span class="text-primary">استهلك أذكى</span> في منزلك.
+                    </h1>
+<p class="text-lg lg:text-xl text-slate-600 dark:text-slate-400 mb-8 leading-relaxed">
+                        تطبيق "وفر" يساعدك على متابعة استهلاك الكهرباء، الماء، الغاز، والإنترنت لحظة بلحظة بالجنيه المصري. تحكم في ميزانيتك وقلل فواتيرك الشهرية بسهولة.
+                    </p>
+<div class="flex flex-wrap justify-center lg:justify-start gap-4">
+<button class="px-8 py-4 bg-primary text-white text-lg font-bold rounded-xl shadow-xl shadow-primary/20 hover:bg-primary/90 transition-all hover:scale-105 flex items-center gap-2">
+<a href="login.html"><span>ابدأ رحلة التوفير مجاناً</span></a>
+<span class="material-icons">arrow_back</span>
+</button>
+<a href="#how-it-works"><button class="px-8 py-4 border-2 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 text-lg font-bold rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+                            شاهد كيف يعمل
+                        </button></a>
+</div>
+<div class="mt-8 flex items-center justify-center lg:justify-start gap-4 text-sm text-slate-500 dark:text-slate-400">
+<div class="flex -space-x-3 space-x-reverse">
+<img alt="user" class="w-10 h-10 rounded-full border-2 border-white dark:border-slate-900" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD5qIoW7jyX6VCRYyfmXHksiCCdDR_ZaZGGB67fgaxZJB2W5W3NgY6-A7cHMCFyvU-LxJv-KLwVUsgxxj8tLildFvSRMegfz-CQSt1OvRcE1wqAnuxY52TcBvNKpDUC_mRa-_vRQFB9yLl1iUtMRK_VP6wOQ-v_zGSjS-pjNwUGxr_G46-XU6k7lalHI5q6YK416bUdkM_OcXs1lJbzsDWwNZ-4MWFRjXwA7UVWOQJWRrTol7_R4uBJdXkaA8b0dNCNGRDoye70v0c"/>
+<img alt="user" class="w-10 h-10 rounded-full border-2 border-white dark:border-slate-900" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCVVb6wRYnAMywbtGjMR7GQQbCYxM5_ap4EQQIzGOuUyPFJA3pVmEDK4oDkKDJXETytsY8fy47MiIQHDdT4-BLty9b8YKSpIQyHdgN4D9tnD0E8SIIRTeyv4nHLL2IrhdiLRJLvBeynLKLOhbKJ10QWQpYDMWR8nqmM8Pj3GrkG-cNcihr6d6T64yPPRhcWPMTfzu6J_dWKRplVoDgl4c54IBvHrLsm-3l6B1ONdmFmCkW_xG0TQ-P0_sa8P9xLmBU35E8c784WS1E"/>
+<img alt="user" class="w-10 h-10 rounded-full border-2 border-white dark:border-slate-900" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDycN10EHl3XF2iFxzO8N9Dpboct0cK2SOUm4QsP4uz4d7iWtzoyK6pMu8o1lA3IR_BrH9xOkM-ps9AmfYAlb2vpegydxmoZPkBrp0dkLimfHZfugDCYzMrdIMOdkiC2K1ud_P1YlXxihtwPxVFUNhJF8EZB31ubVnXGVwHQMQPGoqD4JlLlT2BVr8xz8kAwGMmNwV4Ey2Ya0TuVYqBfaURMnnmkhfz-E2iPhBASUWR4WxxslJf2OdRkug6hrt2eomHhNirAroZrZo"/>
+</div>
+<p>انضم إلى +10,000 مستخدم يوفرون شهرياً</p>
+</div>
+</div>
+<div class="lg:w-1/2 relative">
+<div class="absolute -top-10 -left-10 w-72 h-72 bg-primary/20 blur-[120px] rounded-full"></div>
+<div class="relative bg-white dark:bg-slate-800 rounded-3xl shadow-2xl p-4 md:p-8 border border-slate-100 dark:border-slate-700">
+<div class="grid grid-cols-2 gap-4">
+<div class="p-6 rounded-2xl bg-blue-50 dark:bg-blue-900/20 border border-blue-100 dark:border-blue-800">
+<span class="material-icons text-blue-500 mb-2">bolt</span>
+<p class="text-sm text-slate-500 dark:text-slate-400">استهلاك الكهرباء</p>
+<p class="text-xl font-bold">450 ج.م</p>
+<div class="mt-2 h-1 w-full bg-blue-200 dark:bg-blue-800 rounded-full overflow-hidden">
+<div class="h-full bg-blue-500 w-[65%]"></div>
+</div>
+</div>
+<div class="p-6 rounded-2xl bg-cyan-50 dark:bg-cyan-900/20 border border-cyan-100 dark:border-cyan-800">
+<span class="material-icons text-cyan-500 mb-2">water_drop</span>
+<p class="text-sm text-slate-500 dark:text-slate-400">استهلاك المياه</p>
+<p class="text-xl font-bold">120 ج.م</p>
+<div class="mt-2 h-1 w-full bg-cyan-200 dark:bg-cyan-800 rounded-full overflow-hidden">
+<div class="h-full bg-cyan-500 w-[40%]"></div>
+</div>
+</div>
+<div class="p-6 rounded-2xl bg-orange-50 dark:bg-orange-900/20 border border-orange-100 dark:border-orange-800">
+<span class="material-icons text-orange-500 mb-2">local_fire_department</span>
+<p class="text-sm text-slate-500 dark:text-slate-400">استهلاك الغاز</p>
+<p class="text-xl font-bold">85 ج.م</p>
+<div class="mt-2 h-1 w-full bg-orange-200 dark:bg-orange-800 rounded-full overflow-hidden">
+<div class="h-full bg-orange-500 w-[25%]"></div>
+</div>
+</div>
+<div class="p-6 rounded-2xl bg-purple-50 dark:bg-purple-900/20 border border-purple-100 dark:border-purple-800">
+<span class="material-icons text-purple-500 mb-2">wifi</span>
+<p class="text-sm text-slate-500 dark:text-slate-400">الإنترنت</p>
+<p class="text-xl font-bold">350 ج.م</p>
+<div class="mt-2 h-1 w-full bg-purple-200 dark:bg-purple-800 rounded-full overflow-hidden">
+<div class="h-full bg-purple-500 w-[100%]"></div>
+</div>
+</div>
+</div>
+<div class="mt-6 p-6 rounded-2xl bg-slate-50 dark:bg-slate-900/50 border border-slate-100 dark:border-slate-800">
+<div class="flex justify-between items-center mb-4">
+<h3 class="font-bold">تحليل الاستهلاك السنوي</h3>
+<span class="text-xs text-primary bg-primary/10 px-2 py-1 rounded">2024</span>
+</div>
+<div class="flex items-end gap-2 h-32">
+<div class="bg-primary/20 h-[40%] w-full rounded-t-lg"></div>
+<div class="bg-primary/40 h-[60%] w-full rounded-t-lg"></div>
+<div class="bg-primary/60 h-[50%] w-full rounded-t-lg"></div>
+<div class="bg-primary/80 h-[80%] w-full rounded-t-lg"></div>
+<div class="bg-primary h-[100%] w-full rounded-t-lg shadow-lg"></div>
+<div class="bg-primary/70 h-[70%] w-full rounded-t-lg"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="absolute top-0 right-0 -z-10 w-1/3 h-full bg-gradient-to-l from-primary/5 to-transparent"></div>
+</section>
+<section class="py-20 bg-white dark:bg-slate-900/50" id="features">
+<div class="container mx-auto px-6 text-center">
+<h2 class="text-3xl font-bold mb-4">كل ما تحتاجه لإدارة استهلاكك</h2>
+<p class="text-slate-500 dark:text-slate-400 max-w-2xl mx-auto mb-16">
+                نحن نوفر لك الأدوات والتقارير التي تمكنك من فهم أين تذهب أموالك وكيف يمكنك خفض نفقات المرافق الشهرية.
+            </p>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+<div class="p-8 rounded-2xl bg-background-light dark:bg-background-dark border border-slate-100 dark:border-slate-800 hover:border-primary transition-all group">
+<div class="w-14 h-14 bg-primary/10 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-primary group-hover:text-white transition-all text-primary">
+<span class="material-icons text-3xl">insights</span>
+</div>
+<h3 class="text-xl font-bold mb-3">تقارير دقيقة</h3>
+<p class="text-slate-500 dark:text-slate-400">إحصائيات مفصلة لكل نوع من أنواع الاستهلاك توضح لك فترات الذروة.</p>
+</div>
+<div class="p-8 rounded-2xl bg-background-light dark:bg-background-dark border border-slate-100 dark:border-slate-800 hover:border-primary transition-all group">
+<div class="w-14 h-14 bg-primary/10 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-primary group-hover:text-white transition-all text-primary">
+<span class="material-icons text-3xl">notifications_active</span>
+</div>
+<h3 class="text-xl font-bold mb-3">تنبيهات ذكية</h3>
+<p class="text-slate-500 dark:text-slate-400">تنبيهات فورية عند اقترابك من تجاوز الشريحة الحالية أو الميزانية المحددة.</p>
+</div>
+<div class="p-8 rounded-2xl bg-background-light dark:bg-background-dark border border-slate-100 dark:border-slate-800 hover:border-primary transition-all group">
+<div class="w-14 h-14 bg-primary/10 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-primary group-hover:text-white transition-all text-primary">
+<span class="material-icons text-3xl">account_balance_wallet</span>
+</div>
+<h3 class="text-xl font-bold mb-3">إدارة الميزانية</h3>
+<p class="text-slate-500 dark:text-slate-400">حدد ميزانية شهرية لكل مرفق وسنساعدك على عدم تخطيها.</p>
+</div>
+<div class="p-8 rounded-2xl bg-background-light dark:bg-background-dark border border-slate-100 dark:border-slate-800 hover:border-primary transition-all group">
+<div class="w-14 h-14 bg-primary/10 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-primary group-hover:text-white transition-all text-primary">
+<span class="material-icons text-3xl">lightbulb</span>
+</div>
+<h3 class="text-xl font-bold mb-3">نصائح التوفير</h3>
+<p class="text-slate-500 dark:text-slate-400">توصيات مخصصة بناءً على نمط استهلاكك لتقليل فواتيرك بشكل فعلي.</p>
+</div>
+</div>
+</div>
+</section>
+<section class="py-20" id="how-it-works">
+<div class="container mx-auto px-6">
+<div class="flex flex-col lg:flex-row items-center gap-16">
+<div class="lg:w-1/2">
+<img alt="Smart home technology" class="rounded-3xl shadow-2xl" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDt4ipz9LiXWcQGUSQSTmIODQuFng1_OWHaJ7sEEUo7ndlgg2xPlHoubHuzMTlrSjLHA8IrHKzCqLEl4CSlkJvUOlRXVk2AfLcOBYnQlQ-gcAGAQyL-h0AgPS7V3rbmqdZGz8tQ14RfaodRE8T98HEXDWwoPKgJQlv1shSceTDEXoLr3-N9Dyd4fds9nn6V37ShI0rUV_DiYvkfUaF4RBU0yzuf3ZGidzE--Mw6OxclcPHFBMYDm8_4fPOshpjumV7_SET-BQyQW00"/>
+</div>
+<div class="lg:w-1/2">
+<h2 class="text-3xl font-bold mb-8">ابدأ في 3 خطوات بسيطة</h2>
+<div class="space-y-8">
+<div class="flex gap-6">
+<div class="flex-shrink-0 w-12 h-12 bg-primary text-white rounded-full flex items-center justify-center text-xl font-bold">١</div>
+<div>
+<h3 class="text-xl font-bold mb-2">أنشئ حسابك</h3>
+<p class="text-slate-500 dark:text-slate-400">سجل بياناتك الأساسية واختر المرافق التي تود متابعتها في منزلك.</p>
+</div>
+</div>
+<div class="flex gap-6">
+<div class="flex-shrink-0 w-12 h-12 bg-primary text-white rounded-full flex items-center justify-center text-xl font-bold">٢</div>
+<div>
+<h3 class="text-xl font-bold mb-2">أدخل بيانات العداد</h3>
+<p class="text-slate-500 dark:text-slate-400">قم بإدخال قراءة العداد الحالية أو اربط حسابك مع مزود الخدمة إذا كان متاحاً.</p>
+</div>
+</div>
+<div class="flex gap-6">
+<div class="flex-shrink-0 w-12 h-12 bg-primary text-white rounded-full flex items-center justify-center text-xl font-bold">٣</div>
+<div>
+<h3 class="text-xl font-bold mb-2">استلم تقاريرك</h3>
+<p class="text-slate-500 dark:text-slate-400">ابدأ باستلام تحليلات دقيقة وتوقعات للفاتورة القادمة بناءً على استهلاكك الحالي.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="py-20 px-6">
+<div class="container mx-auto bg-primary rounded-[2.5rem] p-12 text-center text-white relative overflow-hidden">
+<div class="absolute top-0 left-0 w-full h-full bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10"></div>
+<div class="relative z-10">
+<h2 class="text-3xl md:text-5xl font-bold mb-6">جاهز لتقليل فواتيرك؟</h2>
+<p class="text-lg md:text-xl text-white/80 mb-10 max-w-2xl mx-auto">
+                    انضم إلى آلاف المصريين الذين وفروا حتى 30% من فواتيرهم الشهرية باستخدام "وفر".
+                </p>
+<div class="flex flex-wrap justify-center gap-4">
+<a href="sgin-up.html"><button class="px-10 py-4 bg-white text-primary text-lg font-bold rounded-xl hover:bg-slate-50 transition-all hover:scale-105">إنشاء حساب مجاني</button></a>
+<a href="#contact"><button class="px-10 py-4 bg-primary border-2 border-white/30 text-white text-lg font-bold rounded-xl hover:bg-white/10 transition-all">تواصل مع الدعم</button></a>
+</div>
+</div>
+</div>
+</section>
+<footer class="py-12 border-t border-slate-200 dark:border-slate-800" id="contact">
+<div class="container mx-auto px-6">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+<div class="col-span-1 md:col-span-1">
+<div class="flex items-center gap-3 mb-6">
+
+<span class="text-xl font-bold text-primary">وفر</span>
+</div>
+<p class="text-slate-500 dark:text-slate-400 mb-6">تطبيقك الأول في مصر لإدارة استهلاك المنزل وتوفير المال بذكاء وتقنيات متطورة.</p>
+<div class="flex gap-4">
+<a class="w-10 h-10 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center hover:text-primary transition-colors" href="#"><span class="material-icons">facebook</span></a>
+<a class="w-10 h-10 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center hover:text-primary transition-colors" href="#"><span class="material-icons">alternate_email</span></a>
+<a class="w-10 h-10 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center hover:text-primary transition-colors" href="#"><span class="material-icons">share</span></a>
+</div>
+</div>
+<div>
+<h4 class="font-bold mb-6">الروابط</h4>
+<ul class="space-y-4 text-slate-500 dark:text-slate-400">
+<li><a class="hover:text-primary transition-colors" href="#">الرئيسية</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">المميزات</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">عن التطبيق</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">التواصل</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-bold mb-6">المصادر</h4>
+<ul class="space-y-4 text-slate-500 dark:text-slate-400">
+<li><a class="hover:text-primary transition-colors" href="#">مركز المساعدة</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">شرائح الاستهلاك</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">نصائح التوفير</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">اتصل بنا</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-bold mb-6">قانوني</h4>
+<ul class="space-y-4 text-slate-500 dark:text-slate-400">
+<li><a class="hover:text-primary transition-colors" href="#">سياسة الخصوصية</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">شروط الاستخدام</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">الأمن والخصوصية</a></li>
+</ul>
+</div>
+</div>
+<div class="border-t border-slate-100 dark:border-slate-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-slate-500 dark:text-slate-400">
+
+</div>
+</div>
+</footer>
+
+</body></html>

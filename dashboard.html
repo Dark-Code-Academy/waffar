@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html class="light" dir="rtl" lang="ar"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>وفر | لوحة التحكم</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#3498db",
+                        "background-light": "#f8fafc",
+                        "background-dark": "#0f172a",
+                        "card-light": "#ffffff",
+                        "card-dark": "#1e293b",
+                    },
+                    fontFamily: {
+                        display: ["Cairo", "sans-serif"],
+                        body: ["Cairo", "sans-serif"],
+                    },
+                    borderRadius: {
+                        DEFAULT: "1rem",
+                        'xl': "1.5rem",
+                    },
+                },
+            },
+        };
+    </script>
+<style>
+        body {
+            font-family: 'Cairo', sans-serif;
+        }
+        .material-symbols-rounded {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-800 dark:text-slate-200 min-h-screen">
+  <div class="min-h-screen grid grid-cols-1 lg:grid-cols-[16rem_1fr]">
+
+    <!-- Sidebar -->
+    <!-- زر الـ menu للهاتف -->
+<button id="menuBtn" class="lg:hidden fixed top-4 right-4 z-50 p-2 bg-white dark:bg-card-dark border border-slate-200 dark:border-slate-800 rounded-full text-slate-600 dark:text-slate-400 hover:bg-slate-50">
+  <span class="material-symbols-rounded">menu</span>
+</button>
+
+<!-- Sidebar -->
+<aside id="sidebar" class="fixed inset-y-0 right-0 z-40 w-64 bg-white dark:bg-card-dark border-l border-slate-200 dark:border-slate-800 lg:relative lg:inset-auto lg:z-auto lg:flex flex-col overflow-auto transform translate-x-full lg:translate-x-0 transition-transform duration-300 ease-in-out">
+  <div class="p-6 flex items-center gap-3 flex-shrink-0">
+    <img width="100px" src="https://i.ibb.co/4RHGhfdy/Photoroom.png"/>
+  </div>
+  <nav class="flex-1 px-4 py-4 space-y-2">
+    <a class="flex items-center gap-3 px-4 py-3 bg-primary/10 text-primary rounded-xl font-semibold" href="dashboard.html">
+      <span class="material-symbols-rounded">dashboard</span>
+      <span>لوحة التحكم</span>
+    </a>
+    <a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-xl transition-all" href="meters.html">
+      <span class="material-symbols-rounded">speed</span>
+      <span>العدادات</span>
+    </a>
+    <a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-xl transition-all" href="consumption.html">
+      <span class="material-symbols-rounded">analytics</span>
+      <span>الاستهلاك</span>
+    </a>
+    <a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-xl transition-all" href="months.html">
+      <span class="material-symbols-rounded">bar_chart</span>
+      <span>التقارير</span>
+    </a>
+    <a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-xl transition-all" href="alerts.html">
+      <span class="material-symbols-rounded">notifications</span>
+      <span> التنبيهات</span>
+    </a>
+    <a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-xl transition-all" href="setting.html">
+      <span class="material-symbols-rounded">settings</span>
+      <span>الإعدادات</span>
+    </a>
+  </nav>
+  <div class="p-4 border-t border-slate-200 dark:border-slate-800 flex-shrink-0">
+    <div class="bg-primary/10 p-4 rounded-xl">
+      <p class="text-xs text-primary font-bold mb-1">خطة التوفير</p>
+      <p class="text-xs text-slate-600 dark:text-slate-400 mb-3">لقد وفرت 150 جنيه هذا الشهر!</p>
+      <div class="w-full bg-slate-200 dark:bg-slate-700 h-1.5 rounded-full overflow-hidden">
+        <div class="bg-primary h-full w-[65%]"></div>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<!-- JS لتفعيل الفتح والغلق -->
+<script>
+  const menuBtn = document.getElementById('menuBtn');
+  const sidebar = document.getElementById('sidebar');
+
+  menuBtn.addEventListener('click', () => {
+    sidebar.classList.toggle('translate-x-full'); // يظهر ويختفي
+  });
+</script>
+    <!-- Main Content -->
+    <main class="flex-1 min-h-screen overflow-auto">
+      <header class="sticky top-0 z-40 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md px-6 py-4 flex items-center justify-between border-b border-slate-200 dark:border-slate-800">
+        <div class="flex items-center gap-4">
+       
+          <h1 class="text-xl font-bold" style="margin-right: 40px;">مرحباً، أحمد 👋</h1>
+        </div>
+      </header>
+
+      <div class="p-6">
+        <!-- محتوى الصفحة هنا -->
+<div class="flex items-center gap-4">
+<div class="relative hidden sm:block">
+<span class="material-symbols-rounded absolute right-3 top-1/2 -translate-y-1/2 text-slate-400">search</span>
+<input class="pr-10 pl-4 py-2 bg-white dark:bg-card-dark border-slate-200 dark:border-slate-800 rounded-full text-sm focus:ring-primary focus:border-primary" placeholder="بحث..." type="text"/>
+</div>
+<button class="p-2 bg-white dark:bg-card-dark border border-slate-200 dark:border-slate-800 rounded-full text-slate-600 dark:text-slate-400 hover:bg-slate-50 transition-colors" onclick="document.documentElement.classList.toggle('dark')">
+<span class="material-symbols-rounded dark:hidden">dark_mode</span>
+<span class="material-symbols-rounded hidden dark:block">light_mode</span>
+</button>
+<button class="p-2 bg-white dark:bg-card-dark border border-slate-200 dark:border-slate-800 rounded-full text-slate-600 dark:text-slate-400 hover:bg-slate-50 transition-colors relative">
+<span class="material-symbols-rounded">notifications</span>
+<span class="absolute top-2 left-2 w-2 h-2 bg-red-500 rounded-full border-2 border-white dark:border-card-dark"></span>
+</button>
+<div class="flex items-center gap-3 pr-4 border-r border-slate-200 dark:border-slate-800">
+<div class="text-left hidden md:block">
+<p class="text-sm font-bold">أحمد محمد</p>
+<p class="text-xs text-slate-500">عميل ذهبي</p>
+</div>
+<a href="setting.html"><img alt="User Avatar" class="w-10 h-10 rounded-full bg-slate-200" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDYRki-usN6suHYxNXMJ2h5KLhMSoqO1s0Vj9qJyH8Rg1XTwMyBxkdXtQeB9fjo2g0NLy6SOKZKKrH1mq80fgbU-6YnqVOotI_D5qS00kneMhsuSnO9Iglm4j-IBrAJ8-1clqXplP-OM7Hgtu4EewQHuVZ4R0MuSz_VQMWO8bO-VXIcbcl7wIowEsJcIFybZkpSBHtsViHfLNp_tLdOvNPFXy7xl4-PZlEjnnBrMViP798W2cRCqz9xbxs9YpyF6W4Of0KmfnF-j3A"/></a>
+</div>
+</div>
+</header>
+<div class="p-6">
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 mb-8">
+<div class="bg-white dark:bg-card-dark p-6 rounded-xl shadow-sm border border-slate-100 dark:border-slate-800/50 hover:shadow-md transition-shadow">
+<div class="flex items-start justify-between mb-4">
+<div class="p-3 bg-yellow-100 dark:bg-yellow-500/20 text-yellow-600 rounded-xl">
+<span class="material-symbols-rounded">bolt</span>
+</div>
+<span class="text-xs font-bold text-green-500 flex items-center gap-1">
+<span class="material-symbols-rounded text-sm">trending_down</span> 5%
+                            </span>
+</div>
+<p class="text-slate-500 dark:text-slate-400 text-sm mb-1">الكهرباء</p>
+<h3 class="text-2xl font-bold mb-2">450 <span class="text-sm font-normal text-slate-400">جنيه</span></h3>
+<p class="text-xs text-slate-400">الاستهلاك الحالي: 240 ك.و.س</p>
+</div>
+<div class="bg-white dark:bg-card-dark p-6 rounded-xl shadow-sm border border-slate-100 dark:border-slate-800/50 hover:shadow-md transition-shadow">
+<div class="flex items-start justify-between mb-4">
+<div class="p-3 bg-blue-100 dark:bg-blue-500/20 text-blue-600 rounded-xl">
+<span class="material-symbols-rounded">water_drop</span>
+</div>
+<span class="text-xs font-bold text-red-500 flex items-center gap-1">
+<span class="material-symbols-rounded text-sm">trending_up</span> 2%
+                            </span>
+</div>
+<p class="text-slate-500 dark:text-slate-400 text-sm mb-1">المياه</p>
+<h3 class="text-2xl font-bold mb-2">120 <span class="text-sm font-normal text-slate-400">جنيه</span></h3>
+<p class="text-xs text-slate-400">الاستهلاك الحالي: 18 متر مكعب</p>
+</div>
+<div class="bg-white dark:bg-card-dark p-6 rounded-xl shadow-sm border border-slate-100 dark:border-slate-800/50 hover:shadow-md transition-shadow">
+<div class="flex items-start justify-between mb-4">
+<div class="p-3 bg-orange-100 dark:bg-orange-500/20 text-orange-600 rounded-xl">
+<span class="material-symbols-rounded">gas_meter</span>
+</div>
+<span class="text-xs font-bold text-slate-400 flex items-center gap-1">
+<span class="material-symbols-rounded text-sm">horizontal_rule</span> ثابت
+                            </span>
+</div>
+<p class="text-slate-500 dark:text-slate-400 text-sm mb-1">الغاز</p>
+<h3 class="text-2xl font-bold mb-2">85 <span class="text-sm font-normal text-slate-400">جنيه</span></h3>
+<p class="text-xs text-slate-400">الاستهلاك الحالي: 12 متر مكعب</p>
+</div>
+<div class="bg-white dark:bg-card-dark p-6 rounded-xl shadow-sm border border-slate-100 dark:border-slate-800/50 hover:shadow-md transition-shadow">
+<div class="flex items-start justify-between mb-4">
+<div class="p-3 bg-purple-100 dark:bg-purple-500/20 text-purple-600 rounded-xl">
+<span class="material-symbols-rounded">wifi</span>
+</div>
+<span class="text-xs font-bold text-slate-400">باقة 300GB</span>
+</div>
+<p class="text-slate-500 dark:text-slate-400 text-sm mb-1">الإنترنت</p>
+<h3 class="text-2xl font-bold mb-2">350 <span class="text-sm font-normal text-slate-400">جنيه</span></h3>
+<p class="text-xs text-slate-400">المتبقي: 45 جيجابايت</p>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<div class="lg:col-span-2 bg-white dark:bg-card-dark p-6 rounded-xl border border-slate-100 dark:border-slate-800/50 shadow-sm">
+<div class="flex items-center justify-between mb-6">
+<div>
+<h3 class="text-lg font-bold">نزعة الاستهلاك الأسبوعي</h3>
+<p class="text-sm text-slate-500">مقارنة بين المرافق لهذا الأسبوع</p>
+</div>
+<select class="bg-slate-50 dark:bg-slate-800 border-none rounded-lg text-sm focus:ring-primary">
+<option>آخر 7 أيام</option>
+<option>آخر 30 يوم</option>
+</select>
+</div>
+<div class="h-[350px]">
+<canvas id="consumptionChart"></canvas>
+</div>
+</div>
+<div class="bg-white dark:bg-card-dark p-6 rounded-xl border border-slate-100 dark:border-slate-800/50 shadow-sm">
+<div class="flex items-center justify-between mb-6">
+<h3 class="text-lg font-bold">الفواتير الأخيرة</h3>
+<a class="text-xs text-primary font-bold hover:underline" href="#">عرض الكل</a>
+</div>
+<div class="space-y-4">
+<div class="flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-yellow-100 dark:bg-yellow-500/20 text-yellow-600 rounded-lg flex items-center justify-center">
+<span class="material-symbols-rounded text-xl">bolt</span>
+</div>
+<div>
+<p class="text-sm font-bold">فاتورة الكهرباء</p>
+<p class="text-xs text-slate-500">أكتوبر 2023</p>
+</div>
+</div>
+<div class="text-left">
+<p class="text-sm font-bold">450 ج.م</p>
+<span class="text-[10px] px-2 py-0.5 bg-green-100 text-green-600 dark:bg-green-500/20 rounded-full">تم الدفع</span>
+</div>
+</div>
+<div class="flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-blue-100 dark:bg-blue-500/20 text-blue-600 rounded-lg flex items-center justify-center">
+<span class="material-symbols-rounded text-xl">water_drop</span>
+</div>
+<div>
+<p class="text-sm font-bold">فاتورة المياه</p>
+<p class="text-xs text-slate-500">أكتوبر 2023</p>
+</div>
+</div>
+<div class="text-left">
+<p class="text-sm font-bold">120 ج.م</p>
+<span class="text-[10px] px-2 py-0.5 bg-red-100 text-red-600 dark:bg-red-500/20 rounded-full">متأخر</span>
+</div>
+</div>
+<div class="flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-purple-100 dark:bg-purple-500/20 text-purple-600 rounded-lg flex items-center justify-center">
+<span class="material-symbols-rounded text-xl">wifi</span>
+</div>
+<div>
+<p class="text-sm font-bold">فاتورة الإنترنت</p>
+<p class="text-xs text-slate-500">نوفمبر 2023</p>
+</div>
+</div>
+<div class="text-left">
+<p class="text-sm font-bold">350 ج.م</p>
+<span class="text-[10px] px-2 py-0.5 bg-yellow-100 text-yellow-600 dark:bg-yellow-500/20 rounded-full">قيد الانتظار</span>
+</div>
+</div>
+</div>
+<div class="mt-8 p-4 bg-primary text-white rounded-xl relative overflow-hidden">
+<div class="relative z-10">
+<h4 class="font-bold mb-1">نصيحة اليوم</h4>
+<p class="text-xs opacity-90 leading-relaxed">استخدام اللمبات الموفرة (LED) قد يقلل فاتورة الكهرباء بنسبة تصل إلى 20%.</p>
+</div>
+<span class="material-symbols-rounded absolute -bottom-2 -left-2 text-6xl opacity-20">tips_and_updates</span>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>      </div>
+
+    </main>
+
+  </div>
+</body>
+
+<script>
+        const ctx = document.getElementById('consumptionChart').getContext('2d');
+        const isDark = document.documentElement.classList.contains('dark');
+        const chartData = {
+            labels: ['السبت', 'الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة'],
+            datasets: [
+                {
+                    label: 'الكهرباء (ج.م)',
+                    data: [65, 59, 80, 81, 56, 55, 40],
+                    borderColor: '#facc15',
+                    backgroundColor: 'rgba(250, 204, 21, 0.1)',
+                    fill: true,
+                    tension: 0.4
+                },
+                {
+                    label: 'المياه (ج.م)',
+                    data: [28, 48, 40, 19, 86, 27, 90],
+                    borderColor: '#3b82f6',
+                    backgroundColor: 'rgba(59, 130, 246, 0.1)',
+                    fill: true,
+                    tension: 0.4
+                }
+            ]
+        };
+        const config = {
+            type: 'line',
+            data: chartData,
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'top',
+                        rtl: true,
+                        labels: {
+                            font: { family: 'Cairo' },
+                            color: isDark ? '#94a3b8' : '#64748b'
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        grid: {
+                            color: isDark ? '#1e293b' : '#f1f5f9'
+                        },
+                        ticks: {
+                            font: { family: 'Cairo' },
+                            color: isDark ? '#64748b' : '#94a3b8'
+                        }
+                    },
+                    x: {
+                        grid: {
+                            display: false
+                        },
+                        ticks: {
+                            font: { family: 'Cairo' },
+                            color: isDark ? '#64748b' : '#94a3b8'
+                        }
+                    }
+                }
+            }
+        };
+        const myChart = new Chart(ctx, config);
+        // Simple dark mode toggle for chart colors
+        const observer = new MutationObserver((mutations) => {
+            mutations.forEach((mutation) => {
+                if (mutation.attributeName === 'class') {
+                    const isDarkNow = document.documentElement.classList.contains('dark');
+                    myChart.options.plugins.legend.labels.color = isDarkNow ? '#94a3b8' : '#64748b';
+                    myChart.options.scales.y.grid.color = isDarkNow ? '#1e293b' : '#f1f5f9';
+                    myChart.options.scales.y.ticks.color = isDarkNow ? '#64748b' : '#94a3b8';
+                    myChart.options.scales.x.ticks.color = isDarkNow ? '#64748b' : '#94a3b8';
+                    myChart.update();
+                }
+            });
+        });
+        observer.observe(document.documentElement, { attributes: true });
+    </script>
+
+</body></html>

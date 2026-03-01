@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>وفر - تسجيل الدخول</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet"/>
+<script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: "#30a1e0",
+              "background-light": "#f0f9ff",
+              "background-dark": "#0f172a",
+            },
+            fontFamily: {
+              display: ["Tajawal", "sans-serif"],
+              sans: ["Tajawal", "sans-serif"],
+            },
+            borderRadius: {
+              DEFAULT: "12px",
+            },
+          },
+        },
+      };
+    </script>
+<style>
+      body {
+        font-family: 'Tajawal', sans-serif;
+      }
+      .glass-card {
+        background: rgba(255, 255, 255, 0.8);
+        backdrop-filter: blur(10px);
+      }
+      .dark .glass-card {
+        background: rgba(30, 41, 59, 0.7);
+        backdrop-filter: blur(10px);
+      }
+      .bg-gradient-soft {
+        background: radial-gradient(circle at top right, #e0f2fe, #f0f9ff);
+      }
+      .dark .bg-gradient-soft {
+        background: radial-gradient(circle at top right, #1e293b, #0f172a);
+      }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-800 dark:text-slate-100 min-h-screen flex items-center justify-center p-4 bg-gradient-soft transition-colors duration-300">
+<button class="fixed top-6 left-6 p-2 rounded-full bg-white dark:bg-slate-800 shadow-md text-slate-600 dark:text-slate-300 hover:scale-110 transition-transform" onclick="document.documentElement.classList.toggle('dark')">
+<span class="material-icons-outlined block dark:hidden">dark_mode</span>
+<span class="material-icons-outlined hidden dark:block">light_mode</span>
+</button>
+<div class="w-full max-w-md">
+<div class="flex flex-col items-center mb-8">
+<img alt="Waffer Logo" class=" mb-4 drop-shadow-sm" width="100px" src="imgs/logo.png">
+<h1 class="text-3xl font-bold text-slate-800 dark:text-white">أهلاً بك في وفّر</h1>
+<p class="text-slate-500 dark:text-slate-400 mt-2">تتبع استهلاكك الشهري من المرافق بكل سهولة</p>
+</div>
+<div class="glass-card p-8 rounded-3xl shadow-xl border border-white/20 dark:border-slate-700/50">
+<h2 class="text-xl font-bold mb-6 text-slate-700 dark:text-slate-200">تسجيل الدخول</h2>
+<form action="dashboard.html" class="space-y-6">
+<div>
+<label class="block text-sm font-medium text-slate-600 dark:text-slate-400 mb-2" for="email">اسم المستخدم أو البريد الإلكتروني</label>
+<div class="relative">
+<span class="material-icons-outlined absolute right-3 top-1/2 -translate-y-1/2 text-slate-400">person_outline</span>
+<input class="w-full pr-10 pl-4 py-3 rounded-xl border border-slate-200 dark:border-slate-600 bg-white/50 dark:bg-slate-800/50 focus:ring-2 focus:ring-primary/50 focus:border-primary outline-none transition-all dark:text-white" id="email" name="email" placeholder="example@mail.com" type="text"/>
+</div>
+</div>
+<div>
+<div class="flex justify-between items-center mb-2">
+<label class="block text-sm font-medium text-slate-600 dark:text-slate-400" for="password">كلمة المرور</label>
+<a class="text-xs text-primary hover:underline font-medium" href="#">نسيت كلمة المرور؟</a>
+</div>
+<div class="relative">
+<span class="material-icons-outlined absolute right-3 top-1/2 -translate-y-1/2 text-slate-400">lock_outline</span>
+<input class="w-full pr-10 pl-4 py-3 rounded-xl border border-slate-200 dark:border-slate-600 bg-white/50 dark:bg-slate-800/50 focus:ring-2 focus:ring-primary/50 focus:border-primary outline-none transition-all dark:text-white" id="password" name="password" placeholder="••••••••" type="password"/>
+</div>
+</div>
+<div class="flex items-center">
+<input class="w-4 h-4 text-primary rounded border-slate-300 focus:ring-primary" id="remember" type="checkbox"/>
+<label class="mr-2 text-sm text-slate-600 dark:text-slate-400 select-none" for="remember">تذكرني على هذا الجهاز</label>
+</div>
+<button  class="w-full bg-primary hover:bg-primary/90 text-white font-bold py-3.5 rounded-xl shadow-lg shadow-primary/20 transition-all transform hover:scale-[1.02] active:scale-[0.98]" >
+                    تسجيل الدخول
+                </button>
+</form>
+<div class="relative my-8">
+<div class="absolute inset-0 flex items-center">
+<span class="w-full border-t border-slate-200 dark:border-slate-700"></span>
+</div>
+<div class="relative flex justify-center text-xs uppercase">
+<span class="bg-background-light dark:bg-slate-800 px-2 text-slate-500">أو سجل عبر</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<button class="flex items-center justify-center gap-2 py-2.5 border border-slate-200 dark:border-slate-700 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+<!-- <img alt="Google" class="w-5 h-5" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD_-LDicLUFCpMcVO5vILoxIwMtOEG_BgPxalBrOgfBgrMcMYc1AgJ-CbsIQcrsh1bB2ovxqL6uyAcAoQcTyQEz1Ebr0bbVqU7eNwsi5X3Mo0N9TcT7umAKiImjl6zxA_S20bq3yskpvzi7gHsO4bxcJm6E127ygm9eET2vVFxP9P1mL31p279K80GdJ4pBBil7bXBEBaztDS-8-1b84eXQI4EWdaaU84_yLJc1MwltxrKJVff3vGTYM6ef37Az3j0No1CpKBIKtvc"/> -->
+<span class="text-sm font-medium">جوجل</span>
+</button>
+<button class="flex items-center justify-center gap-2 py-2.5 border border-slate-200 dark:border-slate-700 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+<!-- <img alt="Facebook" class="w-5 h-5" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCJ6PDdGF0YOay3TnsigXDcmww9XNh7ctYVDKR4MUIsurVrPMpiYdygFxVsSJVU9y60XsHwPgwgRisPyNOGHCvM2qaFNyu9K4mCYG_9cXukMM8LyLDz8TMYmrIzN-9UoM4R8ORI9iluQyWklQTFSFNdJPzGjemmS6LgxpnTfu0n0YT85iaLBPFuJf_Gc0xjijtJqgLN93MIkM6fjAYFLmDIZ1VSoj9uY23BmsLsN4mbAyw2hxR7INZ4F6MeSvo8vhVKFdC6X2iW05Q"/> -->
+<span class="text-sm font-medium">فيسبوك</span>
+</button>
+</div>
+</div>
+<p class="mt-8 text-center text-slate-600 dark:text-slate-400">
+            ليس لديك حساب؟
+            <a class="text-primary font-bold hover:underline" href="sgin-up.html">أنشئ حساباً جديداً</a>
+</p>
+<div class="mt-12 flex justify-center gap-8 text-slate-400 dark:text-slate-600">
+<div class="flex flex-col items-center">
+<span class="material-icons-outlined">bolt</span>
+<span class="text-[10px] mt-1">كهرباء</span>
+</div>
+<div class="flex flex-col items-center">
+<span class="material-icons-outlined">water_drop</span>
+<span class="text-[10px] mt-1">مياه</span>
+</div>
+<div class="flex flex-col items-center">
+<span class="material-icons-outlined">local_fire_department</span>
+<span class="text-[10px] mt-1">غاز</span>
+</div>
+<div class="flex flex-col items-center">
+<span class="material-icons-outlined">wifi</span>
+<span class="text-[10px] mt-1">إنترنت</span>
+</div>
+</div>
+</div>
+
+</body></html>
